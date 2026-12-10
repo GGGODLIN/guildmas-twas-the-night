@@ -4,14 +4,16 @@
 
 ## Nice
 
-- **A warm welcome for keyboard visitors.** Native, named cottage buttons respond to Enter and have a visible focus ring. `index.html:196`, `style.css:312`
-- **Every lit cottage counts once.** The live status announces progress, and pressing a lit cottage again leaves the tally unchanged. `index.html:192`, `main.js:7`
-- **A quieter snowfall on request.** Reduced-motion settings stop the snowfall and skip the candy-cane drop animation. `style.css:421`, `style.css:324`
-- **Room for the whole village.** The cottage grid wraps into two rows on narrow screens and fit without horizontal scrolling at 320 px. `style.css:253`
+- **A warm welcome at every door.** Each cottage uses a named native button, and keyboard focus gets a visible outline. `index.html:196`, `style.css:312`
+- **One light per cottage.** The live status reports progress, and repeat presses leave the count unchanged. `index.html:192`, `main.js:7`, `main.js:13`
+- **A still winter night on request.** Reduced-motion settings stop the snow and skip the candy-cane drop. `style.css:324`, `style.css:421`
+- **Room for the whole village.** The narrow layout arranges the five cottages in rows of two and three. `style.css:253`, `style.css:260`, `style.css:267`
+- **Candy canes from one recipe.** The SVG defines the candy cane once and reuses it across cottage illustrations. `index.html:63`, `index.html:225`, `index.html:260`
 
 ## Naughty
 
-- **Give the snowfall a pause.** Snow runs indefinitely by default. Visitors who want to stop it must change their system motion preference because the village offers no pause control. `style.css:359`, `index.html:373`
-- **Make the one-way lighting clear.** `aria-pressed` exposes each cottage as a toggle, but activating a lit cottage again cannot turn it off. Use one-shot action semantics and announce the lit state separately. `index.html:196`, `main.js:7`
+- **Give the snowfall a pause.** Snow loops indefinitely by default. Visitors who want to stop it have to use the system’s reduced-motion setting. `index.html:373`, `style.css:359`, `style.css:421`
+- **Make the one-way lighting clear.** `aria-pressed` presents each cottage as a toggle, but a second press leaves it lit. Make the action reversible or expose it as a one-time action. `index.html:196`, `main.js:7`
+- **Count the cottages before the first light.** The initial tally hard-codes five. If a cottage is removed, the page starts at “0 of 5” and corrects itself to “1 of 4” only after the first press. `index.html:192`, `main.js:13`
 
-**Overall health.** The village lights up from the keyboard and counts each cottage correctly. An in-page snow pause and clearer one-shot controls are the two accessibility priorities.
+**Overall health.** The lighting and tally work for all five cottages. An in-page snow pause and clearer control semantics are the main accessibility priorities.
